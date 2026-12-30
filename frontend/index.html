@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DocQA: Ask your documents</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="logo">D</span>
+        <span>DocQA</span>
+      </div>
+
+      <label id="dropzone" class="dropzone" tabindex="0">
+        <input id="fileInput" type="file" multiple accept=".pdf,.docx,.txt,.md" hidden />
+        <span class="dz-title">Drop files here</span>
+        <span class="dz-sub">or click to browse</span>
+        <span class="dz-sub small">PDF, DOCX, TXT, MD · up to 25 MB each</span>
+      </label>
+      <div id="uploadStatus" class="upload-status" hidden></div>
+
+      <div class="section-head">
+        <h2>Documents</h2>
+        <div class="row-links">
+          <button id="selectAll" class="link" type="button">All</button>
+          <button id="selectNone" class="link" type="button">None</button>
+        </div>
+      </div>
+      <ul id="docList" class="doc-list"></ul>
+      <p id="docEmpty" class="muted small">No documents yet. Upload one to get started.</p>
+
+      <div class="sidebar-foot">
+        <div id="modeBadge" class="mode-badge"></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <h1>Ask your documents</h1>
+          <p id="scopeText" class="muted small"></p>
+        </div>
+        <button id="clearChat" class="btn ghost" type="button">Clear chat</button>
+      </header>
+
+      <section id="chat" class="chat" aria-live="polite"></section>
+
+      <form id="composer" class="composer" autocomplete="off">
+        <textarea id="questionInput" rows="1" maxlength="2000"
+          placeholder="Ask a question about your documents..."></textarea>
+        <button id="sendBtn" class="btn primary" type="submit">Send</button>
+      </form>
+    </main>
+  </div>
+
+  <div id="toast" class="toast" hidden role="status"></div>
+  <script src="/config.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
