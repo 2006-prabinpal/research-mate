@@ -1,0 +1,16 @@
+# Secrets: never commit these
+.env
+*.env.local
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Local data (database and uploaded files)
+data/
+
+# macOS
+.DS_Store
